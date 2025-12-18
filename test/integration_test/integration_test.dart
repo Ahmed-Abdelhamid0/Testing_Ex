@@ -1,21 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_testing/screens/integration_test_example.dart';
-import 'package:integration_test/integration_test.dart';
+
+import 'test_utils.dart';
 
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+ group('App Test', (){
+testWidgets('success login', (tester)async{
 
-  testWidgets('Login Screen integration test', (WidgetTester tester) async {
-    await tester.pumpWidget( IntegrationTestExample());
+await tester.pumpWidget(IntegrationTestExample());
+await login(tester, 'ahmed@gmail.com', '12345');
+expect(find.byType(SuccessScreen), findsOneWidget);
+});
 
-    await tester.enterText(find.byKey(Key('usernameField')), 'testuser');
-    
-    await tester.enterText(find.byKey(Key('passwordField')), 'testpass');
 
-    await tester.tap(find.byKey(Key('loginButton')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Login Successful!'), findsOneWidget);
-  });
+ });
 }
